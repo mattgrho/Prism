@@ -1,0 +1,1 @@
+ALTER TABLE public.kronos_prompt_modules ADD COLUMN IF NOT EXISTS state TEXT DEFAULT 'TX';

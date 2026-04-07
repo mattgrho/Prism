@@ -1,0 +1,45 @@
+project_id = "kwljhgjqggvnltabjaaq"
+
+[functions.parse-job-data]
+verify_jwt = true
+
+[functions.send-invitation-email]
+verify_jwt = true
+
+[functions.extract-pdf-text]
+verify_jwt = true
+
+[functions.resend-webhook]
+verify_jwt = false
+
+[functions.send-reminder-email]
+verify_jwt = true
+
+[functions.notify-admin-user-activity]
+verify_jwt = true
+
+[functions.parse-eagleview]
+verify_jwt = true
+
+[functions.kronos-chat]
+verify_jwt = true
+[functions.create-checkout-session]
+verify_jwt = true
+
+[functions.stripe-webhook]
+verify_jwt = false
+
+[functions.get-subscription-status]
+verify_jwt = true
+
+[functions.sync-catalog-items]
+verify_jwt = true
+
+[functions.invite-beta-user]
+verify_jwt = true
+
+[functions.accept-beta-invite]
+verify_jwt = false
+
+[functions.get-beta-access]
+verify_jwt = true
