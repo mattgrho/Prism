@@ -1,0 +1,1 @@
+ALTER TABLE public.atlantis_supplements ADD COLUMN IF NOT EXISTS notes text DEFAULT NULL;
