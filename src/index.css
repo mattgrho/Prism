@@ -1,0 +1,354 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Arcane Royal Blueprint */
+    --ts-primary: 224 76% 48%;
+    --ts-secondary: 218 71% 14%;
+    --ts-accent: 217 91% 60%;
+    --ts-surface: 224 100% 98%;
+    --ts-text: 0 0% 4%;
+    --ts-borders: 0 0% 6%;
+
+    /* Cipher – Graphite + Signal */
+    --cipher-primary: 222 47% 11%;
+    --cipher-secondary: 215 25% 27%;
+    --cipher-accent: 174 84% 40%;
+    --cipher-accent2: 84 81% 55%;
+    --cipher-bg: 210 40% 98%;
+    --cipher-surface: 0 0% 100%;
+    --cipher-borders: 214 32% 91%;
+
+    /* Prism – Steel + Ember */
+    --prism-primary: 210 52% 25%;
+    --prism-secondary: 217 33% 17%;
+    --prism-accent: 25 95% 53%;
+    --prism-bg: 0 0% 100%;
+    --prism-surface: 220 14% 96%;
+    --prism-borders: 220 13% 85%;
+
+    /* Light theme – Royal Blueprint Global */
+    --background: 0 0% 100%;
+    --foreground: 0 0% 4%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 4%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 4%;
+
+    --primary: 224 76% 48%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 224 100% 98%;
+    --secondary-foreground: 0 0% 4%;
+
+    --muted: 224 100% 98%;
+    --muted-foreground: 218 30% 46%;
+
+    --accent: 217 91% 60%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 6%;
+    --input: 220 13% 85%;
+    --ring: 224 76% 48%;
+
+    --radius: 0.75rem;
+
+    /* Corporate shadows */
+    --shadow-sm: 0 1px 2px 0 hsl(224 20% 20% / 0.05);
+    --shadow-md: 0 4px 6px -1px hsl(224 20% 20% / 0.08), 0 2px 4px -2px hsl(224 20% 20% / 0.06);
+    --shadow-lg: 0 10px 15px -3px hsl(224 20% 20% / 0.1), 0 4px 6px -4px hsl(224 20% 20% / 0.08);
+    --shadow-xl: 0 20px 25px -5px hsl(224 20% 20% / 0.1), 0 8px 10px -6px hsl(224 20% 20% / 0.08);
+
+    /* Sidebar */
+    --sidebar-background: 224 100% 98%;
+    --sidebar-foreground: 0 0% 4%;
+    --sidebar-primary: 224 76% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 217 91% 60%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 0 0% 6%;
+    --sidebar-ring: 224 76% 48%;
+  }
+
+  .dark {
+    /* Dark mode – deep blueprint */
+    --background: 218 71% 8%;
+    --foreground: 0 0% 95%;
+
+    --card: 218 60% 12%;
+    --card-foreground: 0 0% 95%;
+
+    --popover: 218 60% 12%;
+    --popover-foreground: 0 0% 95%;
+
+    --primary: 224 76% 55%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 218 50% 16%;
+    --secondary-foreground: 0 0% 95%;
+
+    --muted: 218 50% 16%;
+    --muted-foreground: 218 20% 65%;
+
+    --accent: 217 91% 65%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 72% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 218 40% 22%;
+    --input: 218 40% 18%;
+    --ring: 217 91% 60%;
+
+    --sidebar-background: 218 60% 10%;
+    --sidebar-foreground: 0 0% 95%;
+    --sidebar-primary: 217 91% 60%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 218 40% 18%;
+    --sidebar-accent-foreground: 0 0% 95%;
+    --sidebar-border: 218 40% 22%;
+    --sidebar-ring: 217 91% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Montserrat', system-ui, sans-serif;
+  }
+
+  h1, h2, h3 {
+    font-family: 'Montserrat', sans-serif;
+    @apply font-bold uppercase;
+    letter-spacing: 0.12em;
+  }
+
+  h4, h5, h6 {
+    font-family: 'Montserrat', sans-serif;
+    @apply font-semibold uppercase;
+    letter-spacing: 0.08em;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-primary text-primary-foreground hover:opacity-90 transition-all duration-200 font-semibold shadow-sm;
+  }
+
+  .btn-accent {
+    @apply bg-accent text-accent-foreground hover:opacity-90 transition-all duration-200 font-semibold shadow-sm;
+  }
+
+  .btn-secondary {
+    @apply bg-secondary text-secondary-foreground hover:bg-secondary/80 transition-all duration-200 font-medium border border-border;
+  }
+
+  .btn-navy {
+    @apply bg-primary text-primary-foreground hover:shadow-lg transition-all duration-200 font-semibold;
+  }
+
+  .btn-navy-outline {
+    @apply bg-transparent border-2 border-primary text-primary hover:bg-primary hover:text-primary-foreground transition-all duration-200 font-semibold;
+  }
+
+  .card-elevated {
+    @apply bg-card rounded-xl shadow-lg border border-border;
+  }
+
+  .card-corporate {
+    @apply bg-card rounded-xl shadow-md border border-border hover:shadow-lg transition-shadow duration-300;
+  }
+
+  .input-field {
+    @apply w-full p-3 border border-border rounded-lg focus:ring-2 focus:ring-accent/30 focus:border-accent transition-all duration-150 bg-white text-foreground;
+  }
+
+  .nav-link {
+    @apply px-3 py-2 rounded-md text-sm font-medium transition-all duration-150;
+  }
+
+  .nav-link-active {
+    @apply bg-accent/10 text-accent;
+  }
+
+  .trade-card {
+    @apply p-5 rounded-lg flex flex-col transition-all duration-150 shadow-sm bg-card;
+  }
+
+  .trade-card-included {
+    @apply border-2 border-primary bg-primary/5;
+  }
+
+  .trade-card-excluded {
+    @apply border-2 border-destructive bg-destructive/5;
+  }
+
+  .financial-box {
+    @apply p-4 rounded-xl shadow-sm bg-secondary border border-border;
+  }
+
+  .payment-box {
+    @apply p-4 mb-4 rounded-lg shadow-md bg-primary text-primary-foreground;
+  }
+
+  /* Feature card hover */
+  .feature-card {
+    @apply bg-card rounded-2xl p-6 border border-border shadow-sm hover:shadow-lg hover:border-accent/30 transition-all duration-300;
+  }
+
+  /* ─── Module-specific theme overrides ─── */
+
+  /* Cipher (Graphite + Signal) */
+  .theme-cipher {
+    --primary: var(--cipher-primary);
+    --primary-foreground: 0 0% 100%;
+    --accent: var(--cipher-accent);
+    --accent-foreground: 0 0% 100%;
+    --secondary: var(--cipher-bg);
+    --secondary-foreground: var(--cipher-primary);
+    --border: var(--cipher-borders);
+    --card: var(--cipher-surface);
+    --card-foreground: var(--cipher-primary);
+    --muted: var(--cipher-bg);
+    --muted-foreground: var(--cipher-secondary);
+    --input: var(--cipher-borders);
+    --ring: var(--cipher-accent);
+  }
+
+  /* Prism (Steel + Ember) */
+  .theme-prism {
+    --primary: var(--prism-primary);
+    --primary-foreground: 0 0% 100%;
+    --accent: var(--prism-accent);
+    --accent-foreground: 0 0% 100%;
+    --secondary: var(--prism-surface);
+    --secondary-foreground: var(--prism-primary);
+    --border: var(--prism-borders);
+    --card: var(--prism-bg);
+    --card-foreground: var(--prism-primary);
+    --muted: var(--prism-surface);
+    --muted-foreground: var(--prism-secondary);
+    --input: var(--prism-borders);
+    --ring: var(--prism-accent);
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.3s ease-in-out;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .font-display {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  .font-body {
+    font-family: 'Montserrat', system-ui, sans-serif;
+  }
+
+  /* Landing page nav links */
+  .nav-link-landing {
+    @apply text-foreground font-medium relative transition-colors duration-200 bg-transparent border-none cursor-pointer hover:text-accent;
+  }
+
+  .nav-link-landing::after {
+    content: '';
+    @apply absolute left-0 -bottom-1 w-0 h-0.5 bg-accent transition-all duration-300;
+  }
+
+  .nav-link-landing:hover::after {
+    @apply w-full;
+  }
+
+  /* App nav links */
+  .nav-link-app {
+    @apply text-white/80 font-bold uppercase tracking-wider relative transition-colors duration-200 bg-transparent border-none cursor-pointer px-2 py-1;
+  }
+
+  .nav-link-app:hover {
+    @apply text-white;
+  }
+
+  .nav-link-app.active {
+    @apply text-white;
+  }
+
+  /* Loading spinner animations */
+  .animate-loader-spin {
+    animation: loaderSpin 2s linear infinite;
+  }
+
+  .animate-loader-pulse {
+    animation: loaderPulse 2s ease-in-out infinite;
+  }
+
+  @keyframes loaderSpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  @keyframes loaderPulse {
+    0%, 100% { opacity: 0.6; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.05); }
+  }
+}
+
+/* ═══ PWA / Mobile UX ═══ */
+
+/* Safe area insets for notch / Dynamic Island */
+body {
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+
+/* Prevent overscroll bounce (iOS) */
+html, body {
+  overscroll-behavior: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Native feel: disable text selection on interactive elements */
+button, nav, [role="tab"], [role="tablist"], .sidebar {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* Ensure minimum 44px touch targets on mobile */
+@media (max-width: 640px) {
+  button, [role="tab"], [role="button"] {
+    min-height: 44px;
+  }
+}
